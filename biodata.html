@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome To Biodata</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #080b10;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            color: #f3f6fa;
+            padding: 20px;
+            overflow-x: hidden;
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.88);
+        }
+
+        .bg-video {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            filter: brightness(0.5) contrast(1.05);
+        }
+
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 10, 16, 0.36);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .sheet {
+            width: 100%;
+            max-width: 510px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 10px;
+            padding: 20px 22px;
+        }
+
+        .top-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+            font-size: 12px;
+        }
+
+        .welcome {
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            color: #ffffff;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-music {
+            font-family: inherit;
+            font-size: 11px;
+            color: #f3f6fa;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            border-radius: 5px;
+            padding: 3px 9px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-music:hover,
+        .btn-music.active {
+            background: rgba(147, 197, 253, 0.22);
+            border-color: rgba(147, 197, 253, 0.8);
+            color: #ffffff;
+        }
+
+        .tag {
+            font-size: 11px;
+            color: rgba(243, 246, 250, 0.68);
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 16px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .avatar-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+        }
+
+        .avatar {
+            width: 84px;
+            height: 84px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.36);
+            background-color: rgba(15, 23, 42, 0.35);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .avatar:hover {
+            transform: scale(1.03);
+            border-color: rgba(147, 197, 253, 0.75);
+        }
+
+        .btn-foto {
+            font-family: inherit;
+            font-size: 11px;
+            color: #f3f6fa;
+            background: rgba(0, 0, 0, 0.38);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 5px;
+            padding: 3px 9px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-foto:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.55);
+        }
+
+        #photoInput {
+            display: none;
+        }
+
+        .name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .role {
+            margin-top: 4px;
+            font-size: 12.5px;
+            color: #93c5fd;
+        }
+
+        .stack {
+            margin-top: 6px;
+            font-size: 11.5px;
+            color: rgba(243, 246, 250, 0.8);
+        }
+
+        .rows {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: flex-start;
+            align-items: baseline;
+            gap: 8px;
+            padding: 9px 10px;
+            background: transparent;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            text-align: left;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .row:last-child {
+            border-bottom: none;
+        }
+
+        .row:hover {
+            transform: translateX(4px);
+            border-bottom-color: rgba(147, 197, 253, 0.6);
+        }
+
+        .label {
+            font-size: 12px;
+            font-weight: 700;
+            color: rgba(243, 246, 250, 0.86);
+            flex-shrink: 0;
+        }
+
+        .val {
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+            text-align: left;
+            word-break: break-word;
+        }
+
+        @media (max-width: 480px) {
+            .sheet {
+                padding: 18px;
+            }
+
+            .profile {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <video class="bg-video" autoplay loop muted playsinline>
+        <source src="video_1.mp4" type="video/mp4">
+    </video>
+    <div class="bg-overlay"></div>
+
+    <audio id="bgMusic" src="musik.mp3" loop preload="auto"></audio>
+
+    <main class="sheet">
+        <div class="top-line">
+            <span class="welcome">Welcome To Biodata</span>
+            <div class="top-actions">
+                <button type="button" class="btn-music" id="musicBtn">Musik: Off</button>
+                <span class="tag">it.profile</span>
+            </div>
+        </div>
+
+        <div class="profile">
+            <div class="avatar-col">
+                <canvas id="avatarCanvas" width="84" height="84" class="avatar" aria-label="M. RIZKY"></canvas>
+                <img id="avatarImg" src="foto_profil.jpg" alt="M. RIZKY" class="avatar" style="display: none;">
+                <button type="button" class="btn-foto" id="pickBtn">Ganti Foto</button>
+                <input type="file" id="photoInput" accept="image/*">
+            </div>
+
+            <div>
+                <h1 class="name">M. RIZKY</h1>
+                <div class="role">Information Technology Student</div>
+                <div class="stack">Python • SQL • Algorithms • Web</div>
+            </div>
+        </div>
+
+        <div class="rows">
+            <div class="row">
+                <span class="label">Name :</span>
+                <span class="val">M. RIZKY</span>
+            </div>
+            <div class="row">
+                <span class="label">Study Program :</span>
+                <span class="val">Information Technology</span>
+            </div>
+            <div class="row">
+                <span class="label">University :</span>
+                <span class="val">Institut Teknologi Dan Bisnis Indonesia</span>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const pickBtn = document.getElementById("pickBtn");
+        const photoInput = document.getElementById("photoInput");
+        const avatarImg = document.getElementById("avatarImg");
+        const avatarCanvas = document.getElementById("avatarCanvas");
+        const photoStorageKey = "biodata_m_rizky_photo";
+        const defaultPhotoFile = "foto_profil.jpg";
+
+        function drawFallbackAvatar() {
+            if (!avatarCanvas) return;
+            const ctx = avatarCanvas.getContext("2d");
+            if (!ctx) return;
+
+            ctx.fillStyle = "#141619";
+            ctx.fillRect(0, 0, 84, 84);
+
+            ctx.fillStyle = "#2b2f36";
+            ctx.fillRect(10, 44, 64, 30);
+
+            ctx.fillStyle = "#484d56";
+            ctx.fillRect(18, 28, 12, 16);
+            ctx.fillRect(36, 32, 16, 12);
+            ctx.fillRect(56, 26, 10, 18);
+
+            ctx.fillStyle = "#0b0d10";
+            ctx.beginPath();
+            ctx.arc(42, 43, 6.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(31, 74);
+            ctx.lineTo(35, 50);
+            ctx.lineTo(49, 50);
+            ctx.lineTo(53, 74);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = "#1c2026";
+            ctx.fillRect(0, 72, 84, 12);
+        }
+
+        function showPhoto(src) {
+            if (!avatarImg) return;
+            avatarImg.onload = () => {
+                avatarImg.style.display = "block";
+                if (avatarCanvas) {
+                    avatarCanvas.style.display = "none";
+                }
+            };
+            avatarImg.onerror = () => {
+                avatarImg.style.display = "none";
+                if (avatarCanvas) {
+                    avatarCanvas.style.display = "block";
+                }
+            };
+            avatarImg.src = src;
+        }
+
+        drawFallbackAvatar();
+
+        let savedPhoto = null;
+        try {
+            savedPhoto = localStorage.getItem(photoStorageKey);
+        } catch (error) {
+            // Abaikan jika akses localStorage dibatasi
+        }
+
+        showPhoto(savedPhoto || defaultPhotoFile);
+
+        if (pickBtn && photoInput) {
+            pickBtn.addEventListener("click", () => {
+                photoInput.click();
+            });
+
+            photoInput.addEventListener("change", (event) => {
+                const file = event.target.files && event.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = () => {
+                    showPhoto(reader.result);
+                    try {
+                        localStorage.setItem(photoStorageKey, reader.result);
+                    } catch (error) {
+                        // Tetap tampil selama sesi halaman berlangsung
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        const bgMusic = document.getElementById("bgMusic");
+        const musicBtn = document.getElementById("musicBtn");
+        let musicLoadFailed = false;
+        let userMutedManually = false;
+
+        function setMusicState(isPlaying) {
+            if (!musicBtn) return;
+            if (musicLoadFailed) {
+                musicBtn.textContent = "Musik: File ?";
+                musicBtn.classList.remove("active");
+                return;
+            }
+            musicBtn.textContent = isPlaying ? "Musik: On" : "Musik: Off";
+            musicBtn.classList.toggle("active", isPlaying);
+        }
+
+        if (bgMusic && musicBtn) {
+            bgMusic.volume = 0.5;
+
+            bgMusic.addEventListener("error", () => {
+                musicLoadFailed = true;
+                setMusicState(false);
+            });
+
+            bgMusic.addEventListener("canplay", () => {
+                musicLoadFailed = false;
+                if (!userMutedManually && bgMusic.paused) {
+                    setMusicState(false);
+                }
+            });
+
+            function playMusic() {
+                if (!bgMusic) return;
+                bgMusic.load();
+                const promise = bgMusic.play();
+                if (promise && typeof promise.then === "function") {
+                    promise
+                        .then(() => {
+                            userMutedManually = false;
+                            setMusicState(true);
+                        })
+                        .catch(() => {
+                            setMusicState(false);
+                        });
+                }
+            }
+
+            musicBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                if (musicLoadFailed) {
+                    bgMusic.load();
+                }
+                if (bgMusic.paused) {
+                    userMutedManually = false;
+                    playMusic();
+                } else {
+                    userMutedManually = true;
+                    bgMusic.pause();
+                    setMusicState(false);
+                }
+            });
+
+            document.addEventListener("pointerdown", () => {
+                if (!userMutedManually && !musicLoadFailed && bgMusic.paused) {
+                    playMusic();
+                }
+            });
+
+            bgMusic.addEventListener("play", () => setMusicState(true));
+            bgMusic.addEventListener("pause", () => setMusicState(false));
+        }
+    </script>
+
+</body>
+</html>
