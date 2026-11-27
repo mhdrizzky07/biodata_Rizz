@@ -21,6 +21,7 @@
             color: #f3f6fa;
             padding: 20px;
             overflow-x: hidden;
+            perspective: 1100px;
             text-shadow: 0 1px 8px rgba(0, 0, 0, 0.88);
         }
 
@@ -32,6 +33,7 @@
             object-fit: cover;
             z-index: -2;
             filter: brightness(0.5) contrast(1.05);
+            animation: slowVideoZoom 24s ease-in-out infinite alternate;
         }
 
         .bg-overlay {
@@ -43,12 +45,44 @@
         }
 
         .sheet {
+            --tilt-x: 0deg;
+            --tilt-y: 0deg;
+            position: relative;
             width: 100%;
             max-width: 510px;
             background: transparent;
             border: 1px solid rgba(255, 255, 255, 0.24);
             border-radius: 10px;
             padding: 20px 22px;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            will-change: transform;
+            animation:
+                sheetEntranceAndFloat 6.5s ease-in-out infinite,
+                borderPulse 5s ease-in-out 0.8s infinite;
+        }
+
+        .sheet::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -55%;
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.95), transparent);
+            animation: scanLine 3.8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .sheet::after {
+            content: "";
+            position: absolute;
+            inset: -20%;
+            background: radial-gradient(circle at 20% 20%, rgba(147, 197, 253, 0.08), transparent 45%),
+                        radial-gradient(circle at 80% 75%, rgba(96, 165, 250, 0.07), transparent 45%);
+            animation: ambientSweep 9s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: -1;
         }
 
         .top-line {
@@ -60,12 +94,18 @@
             margin-bottom: 16px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.16);
             font-size: 12px;
+            animation: headerFloat 4.2s ease-in-out infinite;
         }
 
         .welcome {
             font-weight: 700;
             letter-spacing: 0.3px;
-            color: #ffffff;
+            background: linear-gradient(90deg, #ffffff 0%, #93c5fd 45%, #ffffff 90%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: textShimmer 4.5s linear infinite;
         }
 
         .top-actions {
@@ -83,7 +123,16 @@
             border-radius: 5px;
             padding: 3px 9px;
             cursor: pointer;
-            transition: background-color 0.2s ease, border-color 0.2s ease;
+            animation: buttonIdleDrift 3.6s ease-in-out infinite;
+            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-music:hover {
+            transform: translateY(-2px) scale(1.03);
+        }
+
+        .btn-music:active {
+            transform: scale(0.95);
         }
 
         .btn-music:hover,
@@ -93,9 +142,14 @@
             color: #ffffff;
         }
 
+        .btn-music.active {
+            animation: musicPulse 1.8s ease-in-out infinite;
+        }
+
         .tag {
             font-size: 11px;
-            color: rgba(243, 246, 250, 0.68);
+            color: rgba(243, 246, 250, 0.72);
+            animation: tagDrift 3.2s ease-in-out infinite alternate;
         }
 
         .profile {
@@ -105,6 +159,7 @@
             padding-bottom: 16px;
             margin-bottom: 14px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+            animation: profileSway 5.4s ease-in-out infinite;
         }
 
         .avatar-col {
@@ -122,12 +177,14 @@
             object-fit: cover;
             border: 1px solid rgba(255, 255, 255, 0.36);
             background-color: rgba(15, 23, 42, 0.35);
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            animation: avatarFloatRotate 4.8s ease-in-out infinite;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
         .avatar:hover {
-            transform: scale(1.03);
-            border-color: rgba(147, 197, 253, 0.75);
+            transform: scale(1.06) rotate(-1.5deg);
+            border-color: rgba(147, 197, 253, 0.85);
+            box-shadow: 0 6px 18px rgba(147, 197, 253, 0.24);
         }
 
         .btn-foto {
@@ -139,34 +196,55 @@
             border-radius: 5px;
             padding: 3px 9px;
             cursor: pointer;
-            transition: background-color 0.2s ease, border-color 0.2s ease;
+            animation: buttonIdleDrift 4s ease-in-out 0.6s infinite;
+            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
         }
 
         .btn-foto:hover {
+            transform: translateY(-2px);
             background: rgba(255, 255, 255, 0.15);
             border-color: rgba(255, 255, 255, 0.55);
+        }
+
+        .btn-foto:active {
+            transform: scale(0.95);
         }
 
         #photoInput {
             display: none;
         }
 
+        .identity-info {
+            animation: identityDrift 4.6s ease-in-out infinite;
+        }
+
         .name {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
             font-size: 20px;
             font-weight: 700;
             color: #ffffff;
+        }
+
+        .cursor {
+            display: inline-block;
+            color: #93c5fd;
+            animation: blinkCursor 1s steps(1, end) infinite;
         }
 
         .role {
             margin-top: 4px;
             font-size: 12.5px;
             color: #93c5fd;
+            animation: subTextShift 4s ease-in-out infinite alternate;
         }
 
         .stack {
             margin-top: 6px;
             font-size: 11.5px;
-            color: rgba(243, 246, 250, 0.8);
+            color: rgba(243, 246, 250, 0.82);
+            animation: subTextShift 4.8s ease-in-out 0.5s infinite alternate-reverse;
         }
 
         .rows {
@@ -184,7 +262,19 @@
             background: transparent;
             border-bottom: 1px solid rgba(255, 255, 255, 0.12);
             text-align: left;
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.22s ease, border-color 0.22s ease, padding-left 0.22s ease;
+        }
+
+        .row:nth-child(1) {
+            animation: rowWaveA 4.2s ease-in-out infinite;
+        }
+
+        .row:nth-child(2) {
+            animation: rowWaveB 4.6s ease-in-out infinite;
+        }
+
+        .row:nth-child(3) {
+            animation: rowWaveC 5s ease-in-out infinite;
         }
 
         .row:last-child {
@@ -192,8 +282,9 @@
         }
 
         .row:hover {
-            transform: translateX(4px);
-            border-bottom-color: rgba(147, 197, 253, 0.6);
+            transform: translateX(6px) !important;
+            padding-left: 15px;
+            border-bottom-color: rgba(147, 197, 253, 0.7);
         }
 
         .label {
@@ -211,6 +302,192 @@
             word-break: break-word;
         }
 
+        @keyframes sheetEntranceAndFloat {
+            0% {
+                transform: translateY(14px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+            }
+            50% {
+                transform: translateY(-6px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+            }
+            100% {
+                transform: translateY(2px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+            }
+        }
+
+        @keyframes ambientSweep {
+            0% {
+                transform: translate(-4%, -3%) scale(1);
+            }
+            100% {
+                transform: translate(4%, 3%) scale(1.08);
+            }
+        }
+
+        @keyframes scanLine {
+            0% {
+                left: -55%;
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                left: 115%;
+                opacity: 0;
+            }
+        }
+
+        @keyframes borderPulse {
+            0%, 100% {
+                border-color: rgba(255, 255, 255, 0.24);
+                box-shadow: 0 0 0 rgba(147, 197, 253, 0);
+            }
+            50% {
+                border-color: rgba(147, 197, 253, 0.52);
+                box-shadow: 0 0 26px rgba(147, 197, 253, 0.14);
+            }
+        }
+
+        @keyframes textShimmer {
+            0% {
+                background-position: 0% center;
+            }
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        @keyframes headerFloat {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(3px);
+            }
+        }
+
+        @keyframes buttonIdleDrift {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-2px);
+            }
+        }
+
+        @keyframes tagDrift {
+            0% {
+                transform: translateX(-2px);
+                opacity: 0.65;
+            }
+            100% {
+                transform: translateX(2px);
+                opacity: 0.95;
+            }
+        }
+
+        @keyframes profileSway {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(2.5px);
+            }
+        }
+
+        @keyframes avatarFloatRotate {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-4px) rotate(1.5deg);
+            }
+        }
+
+        @keyframes identityDrift {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-2px);
+            }
+        }
+
+        @keyframes subTextShift {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(4px);
+            }
+        }
+
+        @keyframes rowWaveA {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(4px);
+            }
+        }
+
+        @keyframes rowWaveB {
+            0%, 100% {
+                transform: translateX(3px);
+            }
+            50% {
+                transform: translateX(-2px);
+            }
+        }
+
+        @keyframes rowWaveC {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(5px);
+            }
+        }
+
+        @keyframes blinkCursor {
+            0%, 49% {
+                opacity: 1;
+            }
+            50%, 100% {
+                opacity: 0;
+            }
+        }
+
+        @keyframes musicPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(147, 197, 253, 0.38);
+            }
+            50% {
+                box-shadow: 0 0 0 6px rgba(147, 197, 253, 0);
+            }
+        }
+
+        @keyframes slowVideoZoom {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.07);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
         @media (max-width: 480px) {
             .sheet {
                 padding: 18px;
@@ -219,6 +496,10 @@
             .profile {
                 flex-direction: column;
                 text-align: center;
+            }
+
+            .name {
+                justify-content: center;
             }
 
             .row {
@@ -238,7 +519,7 @@
 
     <audio id="bgMusic" src="musik.mp3" loop preload="auto"></audio>
 
-    <main class="sheet">
+    <main class="sheet" id="biodataSheet">
         <div class="top-line">
             <span class="welcome">Welcome To Biodata</span>
             <div class="top-actions">
@@ -255,8 +536,8 @@
                 <input type="file" id="photoInput" accept="image/*">
             </div>
 
-            <div>
-                <h1 class="name">M. RIZKY</h1>
+            <div class="identity-info">
+                <h1 class="name">M. RIZKY<span class="cursor" aria-hidden="true">_</span></h1>
                 <div class="role">Information Technology Student</div>
                 <div class="stack">Python • SQL • Algorithms • Web</div>
             </div>
@@ -279,12 +560,45 @@
     </main>
 
     <script>
+        const sheet = document.getElementById("biodataSheet");
         const pickBtn = document.getElementById("pickBtn");
         const photoInput = document.getElementById("photoInput");
         const avatarImg = document.getElementById("avatarImg");
         const avatarCanvas = document.getElementById("avatarCanvas");
         const photoStorageKey = "biodata_m_rizky_photo";
         const defaultPhotoFile = "foto_profil.jpg";
+
+        const reduceMotionQuery = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        function applyTilt(clientX, clientY) {
+            if (!sheet || (reduceMotionQuery && reduceMotionQuery.matches)) return;
+            const rect = sheet.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+
+            const normX = ((clientX - rect.left) / rect.width) * 2 - 1;
+            const normY = ((clientY - rect.top) / rect.height) * 2 - 1;
+
+            const maxAngle = 5;
+            const tiltY = (normX * maxAngle).toFixed(2);
+            const tiltX = (-normY * maxAngle).toFixed(2);
+
+            sheet.style.setProperty("--tilt-x", `${tiltX}deg`);
+            sheet.style.setProperty("--tilt-y", `${tiltY}deg`);
+        }
+
+        function resetTilt() {
+            if (!sheet) return;
+            sheet.style.setProperty("--tilt-x", "0deg");
+            sheet.style.setProperty("--tilt-y", "0deg");
+        }
+
+        if (sheet) {
+            sheet.addEventListener("pointermove", (e) => {
+                applyTilt(e.clientX, e.clientY);
+            });
+            sheet.addEventListener("pointerleave", resetTilt);
+            sheet.addEventListener("pointercancel", resetTilt);
+        }
 
         function drawFallbackAvatar() {
             if (!avatarCanvas) return;
